@@ -4077,6 +4077,7 @@ dependencies = [
 name = "slint_android_app"
 version = "0.1.0"
 dependencies = [
+ "android-activity 0.6.1",
  "slint",
  "slint-build",
 ]
