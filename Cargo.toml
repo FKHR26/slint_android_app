@@ -8,6 +8,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 slint = { version = "1.9", features = ["backend-android-activity-06", "renderer-femtovg", "renderer-software"] }
+android-activity = { version = "0.6", features = ["native-activity"] }
 
 [build-dependencies]
 slint-build = "1.9"
