@@ -1,0 +1,32 @@
+import { Button, VerticalBox } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+    in-out property <int> counter: 0;
+    callback request-increase-value();
+
+    VerticalBox {
+        alignment: center;
+        spacing: 24px;
+        padding: 32px;
+
+        Text {
+            text: "Hello from Slint + Rust!";
+            font-size: 24px;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: "Counter: \{root.counter}";
+            font-size: 20px;
+            horizontal-alignment: center;
+        }
+
+        Button {
+            text: "Tap Me";
+            height: 48px;
+            clicked => {
+                root.request-increase-value();
+            }
+        }
+    }
+}
