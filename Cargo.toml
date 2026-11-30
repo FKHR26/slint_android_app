@@ -14,8 +14,22 @@ slint-build = "1.9"
 
 [package.metadata.android]
 package = "com.example.slintandroidapp"
+label = "Slint Rust App"
 build_targets = ["aarch64-linux-android"]
 
 [package.metadata.android.sdk]
 min_sdk_version = 24
 target_sdk_version = 34
+
+[[package.metadata.android.application.activity]]
+name = "android.app.NativeActivity"
+label = "Slint Rust App"
+launch_mode = "singleTask"
+
+[[package.metadata.android.application.activity.meta_data]]
+name = "android.app.lib_name"
+value = "slint_android_app"
+
+[[package.metadata.android.application.activity.intent_filter]]
+action = ["android.intent.action.MAIN"]
+category = ["android.intent.category.LAUNCHER"]
