@@ -51,4 +51,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: slint-android-app
-          path: target/release/apk/*.apk
+          path: target/release/apk/slint_android_app.apk
