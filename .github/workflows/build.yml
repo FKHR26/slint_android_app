@@ -36,8 +36,16 @@ jobs:
       - name: Install cargo-apk2
         run: cargo install cargo-apk2
 
-      - name: Build APK
-        run: cargo apk2 build --release
+      - name: Generate Release Keystore & Build APK
+        run: |
+          keytool -genkey -v -keystore release.keystore -alias mykey -keyalg RSA -keysize 2048 -validity 10000 -storepass android123 -keypass android123 -dname "CN=Android,O=Example,C=US"
+          cat << 'EOF' >> Cargo.toml
+
+          [package.metadata.android.signing.release]
+          path = "release.keystore"
+          keystore_password = "android123"
+          EOF
+          cargo apk2 build --release
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
