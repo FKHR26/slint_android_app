@@ -45,7 +45,7 @@ jobs:
           path = "release.keystore"
           keystore_password = "android123"
           EOF
-          cargo apk2 build --release
+          cargo apk2 build --target aarch64-linux-android --lib --release
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
