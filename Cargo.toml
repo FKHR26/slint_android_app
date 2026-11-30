@@ -16,7 +16,7 @@ slint-build = "1.9"
 [package.metadata.android]
 package = "com.example.slintandroidapp"
 build_targets = ["aarch64-linux-android"]
-bundle_libcpp = true
+bundle_libcpp = false
 
 [package.metadata.android.sdk]
 min_sdk_version = 24
